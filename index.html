@@ -647,6 +647,12 @@
                 <textarea id="aboutShort" name="כמה_מילים" rows="3" placeholder="ספרו בקצרה מה מביא אתכם לכאן..."></textarea>
               </div>
 
+              <div class="form-group full">
+                <p class="privacy-notice" style="font-size:0.85rem;line-height:1.6;color:var(--text-muted-dark);margin:0;">
+                  <strong>הודעה לפי סעיף 11 לחוק הגנת הפרטיות:</strong> מסירת הפרטים היא ברצונך החופשי ואינה חובה על פי דין, אך ללא מסירתם לא ניתן יהיה לבחון את בקשתך ולתאם שיחת היכרות. הפרטים נאספים לצורך בחינת התאמה אישית ותיאום שיחת היכרות, ומוחזקים אצל נטע, בעלת המאגר (11hanistar@gmail.com). הפרטים עשויים להישמר אצל ספקי שירות טכניים (כגון Web3Forms, Tally ו-Google) ולא יימסרו לאחר, למעט לצד להתאמה, ורק בהסכמתך. עומדת לך הזכות לעיין במידע, לתקנו ולבקש את מחיקתו, בפנייה אל 11hanistar@gmail.com או דרך "יצירת קשר".
+                </p>
+              </div>
+
               <div class="form-group full checkbox-group">
                 <input type="checkbox" id="legalConsent" required />
                 <label for="legalConsent">
@@ -654,7 +660,7 @@
                   <button type="button" class="link-btn" onclick="openModal('termsModal')">תנאי השירות</button>
                   ואת 
                   <button type="button" class="link-btn" onclick="openModal('privacyModal')">מדיניות הפרטיות</button>, 
-                  ומסכים/ה למסירת פרטיי לצורך בחינת התאמתי ותיאום שיחת היכרות. *
+                  ומסכים/ה במפורש למסירת פרטיי ולעיבודם כמפורט לעיל, לצורך בחינת התאמתי ותיאום שיחת היכרות. *
                 </label>
               </div>
 
@@ -792,6 +798,8 @@
           <label for="cMessage">תוכן הפנייה *</label>
           <textarea id="cMessage" name="תוכן_הפנייה" rows="4" required></textarea>
         </div>
+        <p style="font-size:0.82rem;line-height:1.6;margin:0 0 10px;opacity:0.85;">מסירת הפרטים היא ברצונך ואינה חובה על פי דין; הם ישמשו למענה לפנייתך בלבד ויוחזקו אצל נטע, בעלת המאגר (11hanistar@gmail.com), ואצל ספקי שירות טכניים (Web3Forms, Google). זכותך לעיין במידע, לתקנו ולבקש מחיקתו. פרטים נוספים במדיניות הפרטיות.</p>
+        <label style="display:flex;gap:8px;align-items:flex-start;font-size:0.88rem;margin-bottom:14px;"><input type="checkbox" id="cConsent" required style="margin-top:4px;" /> <span>אני מסכים/ה למסירת פרטיי ולשימוש בהם למענה לפנייתי. *</span></label>
         <button type="submit" id="contactSubmitBtn" class="btn-gold" style="width: 100%;">שליחת פנייה</button>
         <div id="contactStatus" class="form-status"></div>
       </form>
