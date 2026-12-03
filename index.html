@@ -248,10 +248,8 @@
     summary::-webkit-details-marker { display: none; }
     summary::after { content: "+"; color: var(--gold); font-size: 1.4rem; }
     details[open] summary::after { content: "−"; }
-    details.zoom-opt { background: none; margin: 1.2rem 0 1.6rem; padding: 1.1rem 1.2rem; border: 1px solid var(--gold); border-radius: 10px; text-align: center; }
-    details.zoom-opt summary { display: inline-block; list-style: none; cursor: pointer; }
-    details.zoom-opt summary::after { content: none; }
-    details.zoom-opt select { margin-top: 14px; }
+    .zoom-opt { margin: 1.2rem 0 1.6rem; padding: 1.1rem 1.2rem; border: 1px solid var(--gold); border-radius: 10px; text-align: center; }
+    .zoom-opt select { margin-top: 14px; }
     details p { margin-top: 12px; color: var(--text-muted-dark); font-size: 0.97rem; border-top: 1px solid var(--border-light); padding-top: 12px; }
 
     .form-wrapper {
@@ -675,8 +673,8 @@
               </div>
 
               <div class="form-group full">
-                <details class="zoom-opt">
-                  <summary class="btn-gold">רוצים לקבוע זום עכשיו?</summary>
+                <div class="zoom-opt">
+                  <button type="button" class="btn-gold" onclick="var z=document.getElementById('zoomSlot');z.focus();if(z.showPicker){try{z.showPicker();}catch(e){}}">רוצים לקבוע זום עכשיו?</button>
                   <select id="zoomSlot" name="מועד_זום_מבוקש" aria-label="בחרו יום ושעה לשיחת זום (לא חובה)">
                   <option value="" selected>בחרו יום ושעה (לא חובה)</option>
                   <option value="" disabled>יום חמישי 3.12, 18:00-18:20 (תפוס)</option>
@@ -704,7 +702,7 @@
                   <option value="יום חמישי 10.12, 17:40-18:00">יום חמישי 10.12, 17:40-18:00</option>
                   <option value="יום חמישי 10.12, 18:00-18:20">יום חמישי 10.12, 18:00-18:20</option>
                 </select>
-                </details>
+                </div>
               </div>
 
               <div class="form-group full">
