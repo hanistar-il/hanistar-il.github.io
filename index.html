@@ -613,6 +613,11 @@
             מלאו כמה פרטים בסיסיים ואחזור אליכם לתיאום שיחת היכרות קצרה בזום.
           </p>
 
+          <div style="margin: 1.2rem 0 1.6rem; padding: 1.1rem 1.2rem; border: 1px solid var(--gold); border-radius: 10px; text-align: center;">
+            <p style="margin: 0 0 0.8rem; font-size: 0.96rem;">רוצים לקבוע ישירות מועד לשיחת ההיכרות בזום? בחרו מועד פנוי:</p>
+            <a href="https://tally.so/r/9NDGDE" target="_blank" rel="noopener" class="btn-gold">קביעת שיחת זום</a>
+          </div>
+
           <form id="applicationForm">
             <input type="hidden" name="access_key" value="3a1b1086-7c5a-4824-b895-31de2ac891e0" />
             <input type="hidden" name="subject" value="בקשת הצטרפות חדשה - החיבור הנסתר" />
@@ -663,30 +668,6 @@
               <div class="form-group">
                 <label for="social">פייסבוק / אינסטגרם לזיהוי *</label>
                 <input type="text" id="social" name="פייסבוק_או_אינסטגרם" required placeholder="שם מלא בפייסבוק או קישור לפרופיל" />
-              </div>
-
-              <div class="form-group full">
-                <select id="zoomSlot" name="מועד_זום_מבוקש" aria-label="בחרו יום ושעה לשיחת זום (לא חובה)">
-                  <option value="" selected>בחרו יום ושעה (לא חובה)</option>
-                  <option value="יום שישי 4.12, 08:20-08:40">יום שישי 4.12, 08:20-08:40</option>
-                  <option value="יום שישי 4.12, 08:40-09:00">יום שישי 4.12, 08:40-09:00</option>
-                  <option value="יום שישי 4.12, 09:00-09:20">יום שישי 4.12, 09:00-09:20</option>
-                  <option value="יום שישי 4.12, 09:20-09:40">יום שישי 4.12, 09:20-09:40</option>
-                  <option value="יום שישי 4.12, 09:40-10:00">יום שישי 4.12, 09:40-10:00</option>
-                  <option value="" disabled>יום שישי 4.12, 10:30-10:55 (תפוס)</option>
-                  <option value="יום שני 7.12, 16:20-16:40">יום שני 7.12, 16:20-16:40</option>
-                  <option value="יום שני 7.12, 16:40-17:00">יום שני 7.12, 16:40-17:00</option>
-                  <option value="יום שני 7.12, 17:00-17:20">יום שני 7.12, 17:00-17:20</option>
-                  <option value="יום שני 7.12, 17:20-17:40">יום שני 7.12, 17:20-17:40</option>
-                  <option value="יום שני 7.12, 17:40-18:00">יום שני 7.12, 17:40-18:00</option>
-                  <option value="יום שני 7.12, 18:00-18:20">יום שני 7.12, 18:00-18:20</option>
-                  <option value="יום חמישי 10.12, 16:20-16:40">יום חמישי 10.12, 16:20-16:40</option>
-                  <option value="יום חמישי 10.12, 16:40-17:00">יום חמישי 10.12, 16:40-17:00</option>
-                  <option value="יום חמישי 10.12, 17:00-17:20">יום חמישי 10.12, 17:00-17:20</option>
-                  <option value="יום חמישי 10.12, 17:20-17:40">יום חמישי 10.12, 17:20-17:40</option>
-                  <option value="יום חמישי 10.12, 17:40-18:00">יום חמישי 10.12, 17:40-18:00</option>
-                  <option value="יום חמישי 10.12, 18:00-18:20">יום חמישי 10.12, 18:00-18:20</option>
-                </select>
               </div>
 
               <div class="form-group full">
@@ -942,15 +923,11 @@
 
     document.getElementById('applicationForm').addEventListener('submit', function(e) {
       e.preventDefault();
-      var chosenSlot = document.getElementById('zoomSlot').value;
-      var okMsg = chosenSlot
-        ? 'בקשתך נשלחה ותאושר סופית בהקדם.'
-        : 'תודה! הבקשה שלך נשלחה בהצלחה. אעבור על הפרטים בדיסקרטיות ואחזור אליך לתיאום שיחת היכרות בזום.';
       handleWeb3Submit(
         this,
         document.getElementById('appFormStatus'),
         document.getElementById('appSubmitBtn'),
-        okMsg,
+        'תודה! הבקשה שלך נשלחה בהצלחה. אעבור על הפרטים בדיסקרטיות ואחזור אליך לתיאום שיחת היכרות בזום.',
         'שם_מלא'
       );
     });
