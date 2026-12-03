@@ -248,6 +248,10 @@
     summary::-webkit-details-marker { display: none; }
     summary::after { content: "+"; color: var(--gold); font-size: 1.4rem; }
     details[open] summary::after { content: "−"; }
+    details.zoom-opt { background: none; border: none; border-radius: 0; margin: 0; padding: 0; }
+    details.zoom-opt summary { display: block; font-weight: 500; font-size: 0.92rem; color: var(--gold); cursor: pointer; }
+    details.zoom-opt summary::after { content: none; }
+    details.zoom-opt select { margin-top: 10px; }
     details p { margin-top: 12px; color: var(--text-muted-dark); font-size: 0.97rem; border-top: 1px solid var(--border-light); padding-top: 12px; }
 
     .form-wrapper {
@@ -613,11 +617,6 @@
             מלאו כמה פרטים בסיסיים ואחזור אליכם לתיאום שיחת היכרות קצרה בזום.
           </p>
 
-          <div style="margin: 1.2rem 0 1.6rem; padding: 1.1rem 1.2rem; border: 1px solid var(--gold); border-radius: 10px; text-align: center;">
-            <p style="margin: 0 0 0.8rem; font-size: 0.96rem;">רוצים לקבוע ישירות מועד לשיחת ההיכרות בזום? בחרו מועד פנוי:</p>
-            <a href="https://tally.so/r/9NDGDE" target="_blank" rel="noopener" class="btn-gold">קביעת שיחת זום</a>
-          </div>
-
           <form id="applicationForm">
             <input type="hidden" name="access_key" value="3a1b1086-7c5a-4824-b895-31de2ac891e0" />
             <input type="hidden" name="subject" value="בקשת הצטרפות חדשה - החיבור הנסתר" />
@@ -673,6 +672,33 @@
               <div class="form-group full">
                 <label for="aboutShort">כמה מילים עליכם ומה חשוב לכם בקשר (אופציונלי)</label>
                 <textarea id="aboutShort" name="כמה_מילים" rows="3" placeholder="ספרו בקצרה מה מביא אתכם לכאן..."></textarea>
+              </div>
+
+              <div class="form-group full">
+                <details class="zoom-opt">
+                  <summary>רוצים לקבוע זום עכשיו?</summary>
+                  <select id="zoomSlot" name="מועד_זום_מבוקש" aria-label="בחרו יום ושעה לשיחת זום (לא חובה)">
+                  <option value="" selected>בחרו יום ושעה (לא חובה)</option>
+                  <option value="יום שישי 4.12, 08:20-08:40">יום שישי 4.12, 08:20-08:40</option>
+                  <option value="יום שישי 4.12, 08:40-09:00">יום שישי 4.12, 08:40-09:00</option>
+                  <option value="יום שישי 4.12, 09:00-09:20">יום שישי 4.12, 09:00-09:20</option>
+                  <option value="יום שישי 4.12, 09:20-09:40">יום שישי 4.12, 09:20-09:40</option>
+                  <option value="יום שישי 4.12, 09:40-10:00">יום שישי 4.12, 09:40-10:00</option>
+                  <option value="" disabled>יום שישי 4.12, 10:30-10:55 (תפוס)</option>
+                  <option value="יום שני 7.12, 16:20-16:40">יום שני 7.12, 16:20-16:40</option>
+                  <option value="יום שני 7.12, 16:40-17:00">יום שני 7.12, 16:40-17:00</option>
+                  <option value="יום שני 7.12, 17:00-17:20">יום שני 7.12, 17:00-17:20</option>
+                  <option value="יום שני 7.12, 17:20-17:40">יום שני 7.12, 17:20-17:40</option>
+                  <option value="יום שני 7.12, 17:40-18:00">יום שני 7.12, 17:40-18:00</option>
+                  <option value="יום שני 7.12, 18:00-18:20">יום שני 7.12, 18:00-18:20</option>
+                  <option value="יום חמישי 10.12, 16:20-16:40">יום חמישי 10.12, 16:20-16:40</option>
+                  <option value="יום חמישי 10.12, 16:40-17:00">יום חמישי 10.12, 16:40-17:00</option>
+                  <option value="יום חמישי 10.12, 17:00-17:20">יום חמישי 10.12, 17:00-17:20</option>
+                  <option value="יום חמישי 10.12, 17:20-17:40">יום חמישי 10.12, 17:20-17:40</option>
+                  <option value="יום חמישי 10.12, 17:40-18:00">יום חמישי 10.12, 17:40-18:00</option>
+                  <option value="יום חמישי 10.12, 18:00-18:20">יום חמישי 10.12, 18:00-18:20</option>
+                </select>
+                </details>
               </div>
 
               <div class="form-group full">
@@ -923,11 +949,15 @@
 
     document.getElementById('applicationForm').addEventListener('submit', function(e) {
       e.preventDefault();
+      var chosenSlot = document.getElementById('zoomSlot').value;
+      var okMsg = chosenSlot
+        ? 'בקשתך נשלחה ותאושר סופית בהקדם.'
+        : 'תודה! הבקשה שלך נשלחה בהצלחה. אעבור על הפרטים בדיסקרטיות ואחזור אליך לתיאום שיחת היכרות בזום.';
       handleWeb3Submit(
         this,
         document.getElementById('appFormStatus'),
         document.getElementById('appSubmitBtn'),
-        'תודה! הבקשה שלך נשלחה בהצלחה. אעבור על הפרטים בדיסקרטיות ואחזור אליך לתיאום שיחת היכרות בזום.',
+        okMsg,
         'שם_מלא'
       );
     });
