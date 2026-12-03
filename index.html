@@ -248,10 +248,10 @@
     summary::-webkit-details-marker { display: none; }
     summary::after { content: "+"; color: var(--gold); font-size: 1.4rem; }
     details[open] summary::after { content: "−"; }
-    details.zoom-opt { background: none; border: none; border-radius: 0; margin: 0; padding: 0; }
-    details.zoom-opt summary { display: block; font-weight: 500; font-size: 0.92rem; color: var(--gold); cursor: pointer; }
+    details.zoom-opt { background: none; margin: 1.2rem 0 1.6rem; padding: 1.1rem 1.2rem; border: 1px solid var(--gold); border-radius: 10px; text-align: center; }
+    details.zoom-opt summary { display: inline-block; list-style: none; cursor: pointer; }
     details.zoom-opt summary::after { content: none; }
-    details.zoom-opt select { margin-top: 10px; }
+    details.zoom-opt select { margin-top: 14px; }
     details p { margin-top: 12px; color: var(--text-muted-dark); font-size: 0.97rem; border-top: 1px solid var(--border-light); padding-top: 12px; }
 
     .form-wrapper {
@@ -676,7 +676,7 @@
 
               <div class="form-group full">
                 <details class="zoom-opt">
-                  <summary>רוצים לקבוע זום עכשיו?</summary>
+                  <summary class="btn-gold">רוצים לקבוע זום עכשיו?</summary>
                   <select id="zoomSlot" name="מועד_זום_מבוקש" aria-label="בחרו יום ושעה לשיחת זום (לא חובה)">
                   <option value="" selected>בחרו יום ושעה (לא חובה)</option>
                   <option value="יום שישי 4.12, 08:20-08:40">יום שישי 4.12, 08:20-08:40</option>
